@@ -1,23 +1,42 @@
-# shuvabihani
+# shuvabihani (शुभबिहानी)
 
-Shuvabihani is a custom esp32-c3 environmental dashboard and smart alarm clock featuring a WIFI ntp sync with the mx switch inputs and BME680 air quality monitoring. 
+Shuvabihani is a custom esp32-c3 environmental dashboard and smart alarm clock featuring a Real-time clock sync(also optional WIFI ntp sync) with the mx switch inputs and BME680 air quality monitoring. 
 
 ## Overview:
-Shuvabihani is a Hackclub-BLARE inspired smart alarm clock which introduces ntp time syncing with multi alarm state function. Also this clock measures the environmental state like temperature,humidity and gas resistance and displays the real data in the clock. Also it has some cool smart features like master kill switch that disables all alarms set in the clock. 
+Shuvabihani is a Hackclub-BLARE inspired smart alarm clock which introduces real time syncing using DS2321 rtc with multi alarm state function. Also this clock measures the environmental state like temperature,humidity and gas resistance and displays the real data in the clock. Also it has some cool smart features like master kill switch that disables all alarms set in the clock, BS and AD time sync, custom melodies for alarms, indoor air quality analysis, study timers, mini games, live billboards and etc.  
 
 ### Features:
 
-1. NTP-synced time:
+1. NTP-synced time:(optional feature)
     The clock automatically connects to your home wifi and fetches the precise local time which eliminates the manual clock drift. 
 
 2. Environmental Features:
-    It integrates a BME680 sensor to track the temperature, humidity and VOC gas resistance and displays in human readable air quaity ratings. (fresh,fair,poor)
+    It integrates a BME680 sensor to track the temperature, humidity and VOC gas resistance and displays in human-readable air quality ratings. It also has a computational features which analyze data and calculates the air quality(AQI) and represent it in 4 states "POOR","STUFFY", "GOOD" and "FRESH".
 
-3. Multi alarms:
-    The clock supports uoto 5 configurable alarms with onboard UI menu to set hour, min. and active states.
+3. Multi alarms + Cool audio jukebox:
+    The clock supports upto 10 configurable alarms with onboard UI menu to set hour, min. and active states with cool modes like : only weekends, only weekdays, etc..
+    - 10 alarms: this is safely stored in the esp32-c3 to prevent loss when power cut.
+    - 7 schedule routines: "DAILY", "MON-FRI", "SUN-FRI", "WEEKEND", "SAT ONLY", "ONCE", "CUSTOM"
+    - Wake-up intelligence: clock also has a optional feature  called "Gradual ramp"(15 sec pulse before melody), wake-up messages according to context, 5 min snooze and 3 hr teet(beeep!!) with configurable quiet Hours..
+    - Cool jukebox melodies: Clock features cool tunes like Tokyo Drift, Pulse, Nokia tine and etc... Also it has a feature called Random Day in which the sound changes every day for the alarm.
+
 
 4. Programmed inputs:
     The clock uses the four mx switch in the back very efficiently by using multi button combinations for complex actions like snooze and other normal toggles replacing the need of more buttons and switches.
+
+5. Dual Calender and multi-watch faces(Press SW1 to switch watch faces):
+     - Dual Calendar: The clock features dual calendars Bikram Sambat(B.S) and A.D with automatic date conversion(from 2080-91 BS) with custom Devanagari numbers from (०-९).
+     - Switchable 4 watch faces:
+         - Nepali: a nepali characters watch face
+         - Analog: a classic live analog dial featured face
+         - Chrono: cool digital clock paired with all data
+         - Cyber: the goated watch face showing each and every data in clock with alarm pils,Aqi bar meter, etc...
+
+6. Productivity, arcade and other features(Press SW4 to activate):
+    - Exam study timer: features "POMODORO 25M", "BREAK 5M", "LECTURE 45M", "EXAM 60M", "BOARD 180M", "CUSTOM TIME", "STOPWATCH" with a Silent screen flash instead of beep for exam halls.
+    - Breathing exercise:  It displays texts like inhale,hold,exhale with a visual progress bar with beeps when holding and reseasing...
+    - Arcade mini-games: It has 4 games "DINO RUN", "STAR FIGHTER", "SOLO PONG", "NEON SNAKE" which saves high score of each game in the flash memory of the esp32.
+    - Visual Billboards: It features auto/manual cycling cool 21 screensavers like billboards which features a floating clock pill in top right of it.
 
 ### Basic clock functions:
 
