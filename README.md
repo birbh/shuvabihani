@@ -3,7 +3,7 @@
 Shuvabihani is a custom esp32-c3 environmental dashboard and smart alarm clock featuring a Real-time clock sync(also optional WIFI ntp sync) with the mx switch inputs and BME680 air quality monitoring. 
 
 ## Overview:
-Shuvabihani is a Hackclub-BLARE inspired smart alarm clock which introduces real time syncing using DS2321 rtc with multi alarm state function. Also this clock measures the environmental state like temperature,humidity and gas resistance and displays the real data in the clock. Also it has some cool smart features like master kill switch that disables all alarms set in the clock, BS and AD time sync, custom melodies for alarms, indoor air quality analysis, study timers, mini games, live billboards and etc.  
+Shuvabihani is a Hackclub-BLARE inspired smart alarm clock which introduces real time syncing using DS3231 rtc with multi alarm state function. Also this clock measures the environmental state like temperature,humidity and gas resistance and displays the real data in the clock. Also it has some cool smart features like master kill switch that disables all alarms set in the clock, BS and AD time sync, custom melodies for alarms, indoor air quality analysis, study timers, mini games, live billboards and etc.  
 
 ### Features:
 
@@ -22,33 +22,60 @@ Shuvabihani is a Hackclub-BLARE inspired smart alarm clock which introduces real
 
 
 4. Programmed inputs:
-    The clock uses the four mx switch in the back very efficiently by using multi button combinations for complex actions like snooze and other normal toggles replacing the need of more buttons and switches.
+    The clock uses the four mx switch in the back very efficiently by using multi button combinations for complex actions like snooze and other normal toggles replacing the need of more buttons and switches.The details about switch press functions are listed below in Basic clock fumctions sections..
+   
 
-5. Dual Calender and multi-watch faces(Press SW1 to switch watch faces):
+6. Dual Calender and multi-watch faces(Press SW1 to switch watch faces):
      - Dual Calendar: The clock features dual calendars Bikram Sambat(B.S) and A.D with automatic date conversion(from 2080-91 BS) with custom Devanagari numbers from (०-९).
      - Switchable 4 watch faces:
          - Nepali: a nepali characters watch face
          - Analog: a classic live analog dial featured face
          - Chrono: cool digital clock paired with all data
          - Cyber: the goated watch face showing each and every data in clock with alarm pils,Aqi bar meter, etc...
+         
 
-6. Productivity, arcade and other features(Press SW4 to activate):
+7. Productivity, arcade and other features(Press SW4 to activate):
     - Exam study timer: features "POMODORO 25M", "BREAK 5M", "LECTURE 45M", "EXAM 60M", "BOARD 180M", "CUSTOM TIME", "STOPWATCH" with a Silent screen flash instead of beep for exam halls.
     - Breathing exercise:  It displays texts like inhale,hold,exhale with a visual progress bar with beeps when holding and reseasing...
     - Arcade mini-games: It has 4 games "DINO RUN", "STAR FIGHTER", "SOLO PONG", "NEON SNAKE" which saves high score of each game in the flash memory of the esp32.
     - Visual Billboards: It features auto/manual cycling cool 21 screensavers like billboards which features a floating clock pill in top right of it.
 
+    
+8. Adaptive controls:
+    - Color Themes: "AUTO"(which switches to LIGHT at 6:00 and DARK at 19:00), "DARK", "LIGHT", "NOIR"
+    - 5 brightness levels(20%,40%,60%,80%,100%) which switch to 80% automatically at night
+    - Display rotation feature(180º)
+    - Instant white screen flashlight on pressing SW1 and SW2
+
+
 ### Basic clock functions:
 
 The clock uses 4 MX switches for navigation and the alarm control.
 
-- SW1(bottom-left): Up / Increase time
-- SW2(bottom-right): Down / Decrease time
-- SW3(top-left): Select / Enter Menu
-- SW4(bottom-right): Back / Cancel
-- Dismiss/Stop Alarm: Press SW1+SW4 simultaneously
-- Snooze Alarm(5 mins.): Press SW2+SW3 simultaneously
-- Master kill switch: Press SW1+SW4 from the clock screen to disable all alarms.(note: this will work only when you are in clock screen)  
+
+
+#### Navs & App Controls
+| Context | `SW1` | `SW2` | `SW3` | `SW4` |
+| :--- | :--- | :--- | :--- | :--- |
+| Clock Face | Cycle Watch Face | Cycle Color Theme | Open Settings Menu | Next App Page |
+| Climate Lab | Force IAQ Read | Cycle Color Theme | Open Settings Menu | Next App Page |
+| Exam Timer | Preset / `+5m` / Reset | Silent Flash / `-1m` | Start / Pause | Next App Page |
+| Box Breathe | Start / Pause | Toggle Phase Tick | Restart Cycle | Next App Page |
+| Jukebox | Next Track | Previous Track | Play / Stop | Next App Page |
+| Arcade Lobby | Next Game | Previous Game | Launch Game | Next App Page |
+| In-Game | Jump / Up / Turn L | Down / Turn R | Fire / Retry | Exit to Lobby |
+| Visuals Gallery(billboard) | Next Visual (`1–22`) | Toggle Auto-Cycle | Random Fact | Next App Page |
+| Settings  | Increment / Next | Decrement / Prev | Confirm / Edit | Save & Exit to Clock |
+
+#### 2-Button Combos
+| Chord | Action |
+| :--- | :--- |
+| `SW1 + SW2` | Activate White Screen  (press any key to exit; auto-off : 3 min) |
+| `SW1 + SW3` | Cycle Brightness (`20%` → `40%` → `60%` → `80%` → `100%`) on Clock/Climate |
+| `SW1 + SW4` | Dismiss ringing alarm, or Mute All 10 Alarms from Clock view |
+| `SW2 + SW3` | Snooze ringing alarm for `+5 minutes` (or cycle Exam preset on Exam page) |
+| `SW2 + SW4` | Toggle Pocket Lock (`12%` dim lock screen; press `SW2 + SW4` again to unlock) |
+| `SW3 + SW4` | Instant Home — jump straight back to the Watch Face from any app page |
 
 ## Hardware assembly and flashing
 
@@ -72,7 +99,14 @@ You must install these dependencies in your cpp env. or Arduino ide before flash
 - `SPI`
 - `Wire`
 
-Also note that you must update your WiFi password and ssid in the firmware before flashing so that the time auto updates fron ntp connecting to your wifi.
+
+### 3. Setting up RTC Time:
+Shuvabihani stores my local time(UTC+5:45 directly on the DS3231.But to set up yours do this:
+
+1. Manual setup: Press SW3 on home screen  to open the settings and scroll until "SET SYSTEM DATE & TIME" appears and set the hour,min, day,month and year in the settings.Which also overwrites the value to the rtc so just chill..
+
+2. Optional wifi NTP sync:
+Foor this you must update your WiFi password and ssid in the firmware before flashing so that the time auto updates fron ntp connecting to your wifi.(only use this if you are using a wifi....i used rtc chip as the time manager in mine)
 code:
 ``` cpp
     const char* ssid ="insert_ssid_of_wifi";
@@ -84,6 +118,12 @@ Also you should update your `gmtOffset_sec` in the code so that it matches with 
 ``` cpp 
     const long  gmtOffset_sec = 20700; // GMT+5:45 for  Nepal my country(put your country's gmt respectively here)
 ```
+
+3. Sync when uploading code(Best option):
+For this step you need tweak some thing in the code.Under setup() function of code, find rtc.lostPower() replace rtc.lostPower() with true at first when flashing the firmware first to the device to set the rtc time. Also there is a variable `clockSecTrim` which stores the offset time so that the time stays accuraty
+
+
+
 
 ### 3. Flashing the Esp32-c3:
 1. Open firmware.ino in the firmware folder in arduino ide.
