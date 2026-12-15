@@ -77,6 +77,23 @@ The clock uses 4 MX switches for navigation and the alarm control.
 | `SW2 + SW4` | Toggle Pocket Lock (`12%` dim lock screen; press `SW2 + SW4` again to unlock) |
 | `SW3 + SW4` | Instant Home — jump straight back to the Watch Face from any app page |
 
+
+#### On device settings items:
+1. Alarm slots(1-10)-config your alarm
+2. Set time and date of clock(11)- set time and sync it to the rtc.
+3. Watch Face(12)- switch your watch face
+4. Color theme- set your diaplay theme to light, dark or auto
+5. Brightness: Choose between brightness modes from 20%, 40%,60%,80% and 100%.
+6. Night 80% cap - Auto limits the brightness to 80% betn 19:00 and 06:00.
+7. Flip screen- rotates display 180º for correct side usb mounting
+8. Time format - choose between 24 hr and 12 hr time.
+9. Temp offset - Calibrates BME680 temp. with auto humidity compensation.
+10. Quiet hours - in this mode the 3 hour beep stops working  and auto begubs at 22:00 and 06:00
+11. Chime modes - choose between Off, 3h teet and Hourly teet.
+12. key beeps mode - mute and unmute the button click sounds except the chimes
+13. Delete all alarms - selecting this deletes all alsrms and resets it to the orignal value in the code
+14.  
+
 ## Hardware assembly and flashing
 
 ### 1. Mounting the pcb and components into enclosure:
@@ -120,9 +137,7 @@ Also you should update your `gmtOffset_sec` in the code so that it matches with 
 ```
 
 3. Sync when uploading code(Best option):
-For this step you need tweak some thing in the code.Under setup() function of code, find rtc.lostPower() replace rtc.lostPower() with true at first when flashing the firmware first to the device to set the rtc time. Also there is a variable `clockSecTrim` which stores the offset time so that the time stays accuraty
-
-
+For this step you need tweak some thing in the code.Under setup() function of code, find rtc.lostPower() replace rtc.lostPower() with true at first when flashing the firmware first to the device to set the rtc time. Also there is a variable `clockSecTrim` which stores the offset time so that the time stays accurate while the code uploads.
 
 
 ### 3. Flashing the Esp32-c3:
@@ -149,29 +164,35 @@ The normal clock fails because a delay()  pauses the entire mcu. So shuvabihani 
 - I2C Bus: Routed to `D6` (SDA) and `D8` (SCL) for the BME680 sensor.
 
 ## Images:
+
+### Irl build images:
+<img width="3024" height="4032" alt="IMG_3789FRzXSj" src="https://github.com/user-attachments/assets/b979e825-da51-4079-80ec-933104bd8d79" />
+<img width="3024" height="4032" alt="IMG_3788ucabOR" src="https://github.com/user-attachments/assets/ea49d19e-b3d3-4177-bd96-bac239a9edd0" />
+<img width="3024" height="4032" alt="IMG_3787zHpsN1" src="https://github.com/user-attachments/assets/c472e649-0dff-4d3e-ab23-25fd8cda3565" />
+<img width="3024" height="4032" alt="IMG_3786MNbEd2" src="https://github.com/user-attachments/assets/4992021b-a5ed-4d8d-b7c1-429924b327ee" />
+<img width="3024" height="4032" alt="IMG_3785EpfYTY" src="https://github.com/user-attachments/assets/6d977f58-504e-44d0-9906-cbe15b3a4990" />
+
+
+
 ### CAD:
 1. Photos:
-<img width="507" height="446" alt="Screenshot 2026-10-31 at 7 15 26 PM" src="https://github.com/user-attachments/assets/2f681aca-a68e-4c06-87ca-3401eebc87db" />
-<img width="735" height="634" alt="Screenshot 2026-10-31 at 7 15 15 PM" src="https://github.com/user-attachments/assets/599fef00-016c-45c7-ad78-2f42d504d367" />
-<img width="590" height="420" alt="Screenshot 2026-10-31 at 7 15 07 PM" src="https://github.com/user-attachments/assets/77df31de-8eca-4797-a749-7306892d6c0c" />
-
+<img width="446" height="453" alt="CAD-side2" src="https://github.com/user-attachments/assets/9ec3a564-14cf-4310-a2b5-8946722a1802" />
+<img width="429" height="427" alt="CAD-side1" src="https://github.com/user-attachments/assets/9fc1f04d-6616-40f3-a1ce-d511d7c9aef6" />
+<img width="790" height="484" alt="CAD-front" src="https://github.com/user-attachments/assets/cc904e63-37cb-4f1e-98c7-ded544b6f16f" />
+<img width="727" height="528" alt="CAD-back" src="https://github.com/user-attachments/assets/4eec2fd6-b2ee-4768-933f-992dafe06e76" />
 
 
 2. Link:
 [FUSION 360](https://a360.co/4z7ZS5Q)
 
 ### PCB: 
-<img width="947" height="591" alt="Screenshot 2026-11-04 at 10 08 55 PM" src="https://github.com/user-attachments/assets/713b9427-03f6-4fce-b9fe-315a4b0a9145" />
-<img width="644" height="434" alt="Screenshot 2026-10-31 at 7 07 53 PM" src="https://github.com/user-attachments/assets/c9ce1a3c-6942-4688-9c38-15938b006dc5" />
-<img width="651" height="428" alt="Screenshot 2026-10-31 at 7 08 11 PM" src="https://github.com/user-attachments/assets/4630f5bd-4089-448a-8731-45eda770f79e" />
-<img width="678" height="425" alt="Screenshot 2026-10-31 at 7 09 25 PM" src="https://github.com/user-attachments/assets/3539acea-47f6-4a9c-9458-dec75060c467" />
-<img width="717" height="420" alt="Screenshot 2026-10-31 at 7 09 16 PM" src="https://github.com/user-attachments/assets/ab794f22-84cb-4999-9097-59f45d3f75c7" />
+<img width="922" height="564" alt="pcb-raw" src="https://github.com/user-attachments/assets/226de6d9-b50f-4d9f-bad8-0978ca2a5351" />
+<img width="698" height="419" alt="pcb-front" src="https://github.com/user-attachments/assets/8d485a62-f49c-405a-9e76-4d5978463b83" />
+<img width="698" height="423" alt="pcb-back" src="https://github.com/user-attachments/assets/0fd06130-f091-40fd-8ed2-f53172375a91" />
 
 
 ### Schematic:
-<img width="955" height="720" alt="schematic" src="https://github.com/user-attachments/assets/9ac94290-dd05-4407-95af-81b0a489a3f9" />
-
-
+<img width="890" height="763" alt="schematic" src="https://github.com/user-attachments/assets/c9dbc6d3-fbe8-454b-ae75-a24276ae3d81" />
 
 
 
