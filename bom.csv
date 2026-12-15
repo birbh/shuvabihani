@@ -6,6 +6,7 @@ DISPLAY1,PinSocket_1x08_P2.54mm_Vertical,1,2.25in TFT Screen,$5.1,https://www.eb
 U1,XIAO-ESP32-C3-DIP,1,XIAO-ESP32-C3-SMD,$10.75,https://shorturl.at/O8U6w
 U2,module_bme680,1,module_bme680,$10.1,https://shorturl.at/pgozg
 ,,10,Jumper wires,$2.5,https://tinyurl.com/85b8nzcn
+DS2321_RTC1,PinHeader_1x04_P2.54mm_Vertical,1,DS2321_RTC,$3.05,https://shorturl.at/WAYet
 ,,4,Keycaps,$1.32,https://rb.gy/105kvj
 ,,,PCB Printing,$19.9,
-,Total,,,~$59.9,
+,Total,,,~$62.95,

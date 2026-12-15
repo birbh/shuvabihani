@@ -11,25 +11,28 @@
 
 // pin defs::(ESP32)
     //tft pins
-#define tft_SCLK D9
-#define tft_MOSI D10
-#define tft_DC D4
-#define tft_CS D5
-#define tft_RST -1 //WIRED TO GND DUE TO PIN SHORTAGE AS BME680 WAS ADDED...
+
+#define PIN_DC      6
+#define PIN_CS      7
+#define PIN_SCL     9
+#define PIN_SDA     10
+#define PIN_RST     -1
+#define PIN_BL      -1
+
 
 
     //BME680 pins
-#define i2c_SDA D6
-#define i2c_SCL D8
+#define i2c_SDA 21
+#define i2c_SCL 8
 
     //SWITCH pins
-#define SW1 D3
-#define SW2 D2
-#define SW3 D1
-#define SW4 D0
+#define SW1     5
+#define SW2     4
+#define SW3     3
+#define SW4     2
 
     // buzzer pins
-#define buzzer_PIN D7
+#define buzzer_PIN 20
 
 
 // network+time settt..(noteeeee: you gotta put the details of your wifi here in home or office....)
