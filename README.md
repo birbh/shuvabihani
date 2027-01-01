@@ -3,7 +3,10 @@
 Shuvabihani is a custom esp32-c3 environmental dashboard and smart alarm clock featuring a Real-time clock sync(also optional WIFI ntp sync) with the mx switch inputs and BME680 air quality monitoring. 
 
 ## Overview:
-Shuvabihani is a Hackclub-BLARE inspired smart alarm clock which introduces real time syncing using DS3231 rtc with multi alarm state function. Also this clock measures the environmental state like temperature,humidity and gas resistance and displays the real data in the clock. Also it has some cool smart features like master kill switch that disables all alarms set in the clock, BS and AD time sync, custom melodies for alarms, indoor air quality analysis, study timers, mini games, live billboards and etc.  
+Shuvabihani is a Hackclub-BLARE inspired smart alarm clock which introduces real time syncing using DS3231 rtc with multi alarm state function. Also this clock measures the environmental state like temperature,humidity and gas resistance and displays the real data in the clock. Also it has some cool smart features like master kill switch that disables all alarms set in the clock, BS and AD time sync, custom melodies for alarms, indoor air quality analysis, study timers, mini games, live billboards and etc. 
+
+## Demo: [YouTube](https://youtube.com/shorts/g_ZbzUhBCNY)
+
 
 ### Features:
 
@@ -166,11 +169,15 @@ The normal clock fails because a delay()  pauses the entire mcu. So shuvabihani 
 ## Images:
 
 ### Irl build images:
-<img width="3024" height="4032" alt="IMG_3789FRzXSj" src="https://github.com/user-attachments/assets/b979e825-da51-4079-80ec-933104bd8d79" />
-<img width="3024" height="4032" alt="IMG_3788ucabOR" src="https://github.com/user-attachments/assets/ea49d19e-b3d3-4177-bd96-bac239a9edd0" />
-<img width="3024" height="4032" alt="IMG_3787zHpsN1" src="https://github.com/user-attachments/assets/c472e649-0dff-4d3e-ab23-25fd8cda3565" />
-<img width="3024" height="4032" alt="IMG_3786MNbEd2" src="https://github.com/user-attachments/assets/4992021b-a5ed-4d8d-b7c1-429924b327ee" />
-<img width="3024" height="4032" alt="IMG_3785EpfYTY" src="https://github.com/user-attachments/assets/6d977f58-504e-44d0-9906-cbe15b3a4990" />
+<img width="3024" height="4032" alt="IMG_3785" src="https://github.com/user-attachments/assets/edb02063-46f7-46ce-98d5-5926e0d8156f" />
+<img width="3024" height="4032" alt="IMG_3788" src="https://github.com/user-attachments/assets/a3693f9c-3192-43b8-914d-433342804a1f" />
+<img width="3024" height="4032" alt="IMG_3789" src="https://github.com/user-attachments/assets/bb33be57-ee66-4cb9-92dc-1ed955ae25c8" />
+<img width="3024" height="4032" alt="IMG_3787" src="https://github.com/user-attachments/assets/93466940-b9b5-45f8-924d-1f2b4a4320ed" />
+<img width="3024" height="4032" alt="IMG_3786" src="https://github.com/user-attachments/assets/6ce922af-f0dd-4caa-a37f-2d90af8e1bec" />
+
+
+
+
 
 
 
